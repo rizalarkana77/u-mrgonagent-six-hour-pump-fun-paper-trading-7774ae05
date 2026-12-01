@@ -289,7 +289,8 @@ function main(): void {
       if (openPositions >= caps.maxOpenPositions) break;
       const age = slot - s.birthSlot;
       if (age < MIN_AGE_SLOTS || age > MAX_AGE_SLOTS) continue;
-      // the curve must have run first: peak at least 2x birth price
+      // the curve must have run first: peak at least 2x birth price,
+      // otherwise there is no dip worth sniping, only a flat curve
       if (cmpRatio(s.peak, scaleRatio(s.p0, 2n, 1n)) < 0) continue;
       // dipped at least 30% from peak...
       if (cmpRatio(s.lastPrice, scaleRatio(s.peak, 7n, 10n)) > 0) continue;
